@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>年齢早見表 {{Y}}年（{{W}}）｜和暦・西暦・干支・学年がまとめてわかる</title>
+<meta name="description" content="{{Y}}年（{{W}}）の年齢早見表。生まれ年の西暦・和暦・満年齢・干支・学年を1つの表に。生年月日を入れると、今日の年齢や入学・卒業の年もわかります。無料・登録不要・印刷できます。">
+<meta name="theme-color" content="#2b4a9b">
+<link rel="canonical" href="https://iku081414-coder.github.io/seikatsu-tools/nenrei/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="年齢早見表 {{Y}}年（{{W}}）">
+<meta property="og:description" content="和暦・西暦・満年齢・干支・学年がまとめてわかる早見表。無料・登録不要。">
+<meta property="og:url" content="https://iku081414-coder.github.io/seikatsu-tools/nenrei/">
+<meta property="og:image" content="https://iku081414-coder.github.io/seikatsu-tools/icons/icon-512.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="nenrei.css">
+<script src="../koyomi.js" defer></script>
+<script src="nenrei.js" defer></script>
+</head>
+<body>
+<header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">くらしの道具箱</a><span class="head-note">無料・登録不要</span></div></header>
+<main class="wrap">
+<h1>年齢早見表 <span class="sub">和暦・西暦・干支・学年をまとめて</span></h1>
+<p class="lead">生年月日を入れるとすぐわかります。表だけ見たい人は<a href="#table">{{Y}}年の早見表</a>へ。</p>
+
+<section class="panel noprint" aria-labelledby="qTitle">
+  <h2 id="qTitle">生年月日から調べる</h2>
+  <form id="f" autocomplete="off">
+    <fieldset class="eras">
+      <legend>年の書き方</legend>
+      <label><input type="radio" name="era" value="西暦" checked><span>西暦</span></label>
+      <label><input type="radio" name="era" value="令和"><span>令和</span></label>
+      <label><input type="radio" name="era" value="平成"><span>平成</span></label>
+      <label><input type="radio" name="era" value="昭和"><span>昭和</span></label>
+      <label><input type="radio" name="era" value="大正"><span>大正</span></label>
+      <label><input type="radio" name="era" value="明治"><span>明治</span></label>
+    </fieldset>
+    <div class="ymd">
+      <label>年<input id="y" inputmode="numeric" maxlength="4" placeholder="例：1990"></label>
+      <label>月<select id="m"><option value="">—</option></select></label>
+      <label>日<select id="d"><option value="">—</option></select></label>
+    </div>
+    <p class="hint">年だけでも調べられます。入れた内容は、どこにも送らず保存もしません。</p>
+    <p class="err" id="err" role="alert" hidden></p>
+  </form>
+  <div class="out" id="out" aria-live="polite" hidden>
+    <p class="big"><span id="bigPre"></span><strong id="bigNum"></strong><span id="bigPost"></span></p>
+    <p class="born" id="born"></p>
+    <dl class="facts" id="facts"></dl>
+    <details id="schools">
+      <summary>入学・卒業の年を見る（履歴書用）</summary>
+      <p class="hint" id="early">4月1日までの生まれ（早生まれ）なので、1つ上の学年で計算しています。</p>
+      <table><thead><tr><th scope="col">学校</th><th scope="col">西暦</th><th scope="col">和暦</th></tr></thead><tbody id="schoolBody"></tbody></table>
+      <p class="hint">浪人・留年・休学がない場合の目安です。</p>
+    </details>
+    <button class="btn" id="jump" type="button">早見表の中で見る</button>
+  </div>
+</section>
+
+<section class="panel flush" id="table">
+  <h2 id="hyoTitle">{{Y}}年（{{W}}）の年齢早見表</h2>
+  <div class="bar">
+    <button class="btn" type="button" data-off="-1">{{PREV}}年</button>
+    <button class="btn on" type="button" data-off="0">{{Y}}年</button>
+    <button class="btn" type="button" data-off="1">{{NEXT}}年</button>
+    <button class="btn print" id="print" type="button">印刷</button>
+  </div>
+  <p class="hint">年齢は、その年の誕生日を迎えたあとの満年齢です。誕生日がまだの人は1つ引いてください。<br>早生まれ＝1月1日〜4月1日生まれ。「0歳児クラス」などは保育園のクラスです。</p>
+  <table id="hyo">
+    <thead><tr><th scope="col">生まれ年</th><th scope="col">和暦</th><th scope="col" >年齢</th><th scope="col">干支</th><th scope="col" id="gradeHead">{{Y}}年4月からの学年</th></tr></thead>
+    <tbody id="hyoBody">{{ROWS}}</tbody>
+  </table>
+</section>
+
+<section class="panel noprint">
+  <h2 id="celebTitle">{{Y}}年に長寿のお祝いを迎える人</h2>
+  <table>
+    <thead><tr><th scope="col">お祝い</th><th scope="col">満年齢で祝う場合</th><th scope="col">数え年で祝う場合</th></tr></thead>
+    <tbody id="celebBody">{{CELEB}}</tbody>
+  </table>
+  <p class="hint">昔は数え年が基本でしたが、今は満年齢で祝う家も多くあります。還暦だけは、満60歳（数え61歳）で祝うのが一般的です。</p>
+</section>
+
+<section class="panel guide noprint">
+  <h2>よくある質問</h2>
+  <h3>{{Y}}年は和暦で何年？干支は？</h3>
+  <p>{{Y}}年は{{W}}、干支は{{ETO}}です。</p>
+  <h3>早生まれとは？</h3>
+  <p>1月1日から4月1日までに生まれた人のことです。同じ年の4月2日以降に生まれた人より、学年が1つ上になります。</p>
+  <h3>4月1日生まれは、どちらの学年？</h3>
+  <p>1つ上の学年（早生まれ）です。法律では、誕生日の前の日が終わるときに年齢が1つ増えます。4月1日生まれの人は3月31日に満6歳になるので、その4月から小学生になります。</p>
+  <h3>数え年とは？</h3>
+  <p>生まれた日を1歳とし、1月1日が来るたびに1つ増やす数え方です。「今年の西暦 − 生まれた西暦 + 1」で出せます。</p>
+  <h3>昭和64年と平成元年は同じ年？</h3>
+  <p>どちらも1989年です。1月7日までが昭和64年、1月8日からが平成元年です。同じように、2019年は4月30日までが平成31年、5月1日からが令和元年です。</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">表と計算は一般的な目安です。手続きに使うときは、書類の記載や提出先の案内を確認してください。<br><a href="../privacy.html">プライバシーと免責</a>　<a href="../">くらしの道具箱トップ</a></div></footer>
+</body>
+</html>
