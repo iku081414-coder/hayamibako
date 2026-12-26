@@ -1,6 +1,6 @@
 {
-  "name": "くらしの道具箱",
-  "short_name": "道具箱",
+  "name": "はやみ箱",
+  "short_name": "はやみ箱",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
