@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://ai-secretary-933c.onrender.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>年齢早見表 {{Y}}年（{{W}}）｜西暦・和暦・干支・学年が一覧でわかる｜はやみ箱</title>
 <meta name="description" content="{{Y}}年（{{W}}）の年齢早見表。生まれ年の西暦・和暦・満年齢・干支・学年を1つの表に。生年月日を入れると、今日の年齢や入学・卒業の年もわかります。無料・登録不要・印刷できます。">
 <meta name="theme-color" content="#2b4a9b">
@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="nenrei.css">
 <script src="../koyomi.js" defer></script>
 <script src="nenrei.js" defer></script>
+<script src="../count.js" data-app="nenrei" data-change="#f" data-click="[data-off],#print" defer></script>
 </head>
 <body>
 <header class="head"><div class="wrap"><a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28">はやみ箱</a><span class="head-note">無料・登録不要</span></div></header>

@@ -1,6 +1,6 @@
 // オフラインでも開けるように、画面のファイルだけをキャッシュする
-const CACHE = 'hayami-v1';
-const FILES = ['./', 'index.html', 'common.css', 'koyomi.js', 'nenrei/', 'nenrei/nenrei.css', 'nenrei/nenrei.js', 'privacy.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'hayami-v2';
+const FILES = ['./', 'index.html', 'common.css', 'count.js', 'koyomi.js', 'nenrei/', 'nenrei/nenrei.css', 'nenrei/nenrei.js', 'privacy.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
